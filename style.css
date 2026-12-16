@@ -1,11 +1,16 @@
-/* 1. VARIABLES Y RESETEO BÁSICO*/
+
+/* ==========================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+========================================== */
+
 :root {
     --verde-oscuro: #093320;
     --verde-claro: #68c74b;
-    --beige: #e6d5b8; 
+    --beige: #e6d5b8;
     --blanco: #ffffff;
     --texto-oscuro: #333333;
-    --fondo-claro: #FCFBF7;
+    --fondo-claro: #fcfbf7;
+    --verde-precio: #287b36;
 }
 
 * {
@@ -15,143 +20,279 @@
     font-family: 'Montserrat', sans-serif;
 }
 
-html, body {
-    background-color: var(--fondo-claro);
-    color: var(--texto-oscuro);
-    overflow-x: hidden;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
-/* 2. MENÚ DE NAVEGACIÓN FIJO */
+body {
+    background-color: var(--fondo-claro);
+    color: var(--texto-oscuro);
+    width: 100%;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #68c74b;
+    outline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   2. MENÚ DE NAVEGACIÓN
+========================================== */
+
 header {
     background-color: var(--verde-oscuro);
     color: var(--blanco);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 8%;
+    padding: 12px 8%;
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
+    min-height: 70px;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .logo {
     display: flex;
     align-items: center;
-
 }
+
 .img-logo {
     height: 45px;
     width: auto;
     display: block;
     filter: brightness(0) invert(1);
-    transform: scale(2);
+    transform: scale(1.7);
     transform-origin: left center;
 }
 
-header h2 {
-    color: var(--blanco);
-}
-
-nav a {
-    color: var(--blanco);
-    text-decoration: none;
-    margin-left: 20px;
-    font-weight: 600;
-    transition: color 0.3s;
-}
 nav {
     display: flex;
     align-items: center;
     gap: 30px;
 }
+
 nav a {
     color: var(--blanco);
     text-decoration: none;
     font-weight: 500;
     font-size: 1rem;
-    transition: opacity 0.3s;
-    margin: 0;
+    transition: color 0.3s ease;
 }
+
 nav a:hover {
-    opacity: 0.7;
+    color: var(--verde-claro);
+}
+
+.menu-hamburger {
+    display: none;
+    background: none;
+    border: none;
     color: var(--blanco);
+    font-size: 1.8rem;
+    cursor: pointer;
 }
 
-/* 3. BANNER PRINCIPAL */
+/* ==========================================
+   3. BANNER PRINCIPAL
+========================================== */
+
 .hero-banner {
-    height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url('img/fondo.jpg') center/cover no-repeat;
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.5)
+        ),
+        url('img/fondo.jpg') center / cover no-repeat;
+
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    padding-bottom: 80px;
+    padding: 130px 5% 70px;
+    gap: 50px;
 }
 
-/* 4. SECCIONES*/
-/*nosotros*/
+.hero-contenido {
+    color: var(--blanco);
+    text-align: center;
+    max-width: 850px;
+}
+
+.hero-contenido h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-contenido p {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   4. MOTOR DE RESERVAS
+========================================== */
+
+.motor-reserva {
+    background-color: rgba(255, 255, 255, 0.97);
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 1150px;
+}
+
+#reserva-form {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 0.7fr 1.2fr;
+    align-items: end;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+    margin-bottom: 6px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: var(--blanco);
+    color: var(--texto-oscuro);
+}
+
+#reserva-form button {
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+    border: none;
+    padding: 12px 15px;
+    min-height: 46px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#reserva-form button:hover {
+    background-color: #215c32;
+    transform: translateY(-2px);
+}
+
+.aviso-reserva {
+    font-size: 0.78rem;
+    color: #666666;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* ==========================================
+   5. SECCIÓN NOSOTROS
+========================================== */
+
 .seccion-nosotros {
-    padding: 80px 5% 40px 5%;
+    padding: 80px 5%;
     max-width: 1200px;
     margin: 0 auto;
 }
+
 .bienvenida-texto {
     text-align: center;
-    max-width: 800px;
-    margin: 0 auto 40px auto;
+    max-width: 850px;
+    margin: 0 auto 40px;
 }
+
 .bienvenida-texto h2 {
     color: var(--verde-oscuro);
     font-size: 2.5rem;
     margin-bottom: 15px;
 }
 
-
 .bienvenida-texto p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: #555;
-}
-.galeria-nosotros {
-    display: flex;
-    gap: 30px;
-    margin-bottom: 50px;
-    justify-content: center;
-}
-.galeria-nosotros img {
-    width: 100%;
-    max-width: 500px;
-    height: 300px;
-    object-fit: cover; 
-    border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-}
-.galeria-nosotros img:hover {
-    transform: scale(1.02);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555555;
+    margin-bottom: 12px;
 }
 
 .grid-caracteristicas {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); 
+    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
     margin-bottom: 50px;
 }
+
 .tarjeta-caracteristica {
     background-color: var(--blanco);
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    padding: 30px 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     border-top: 4px solid var(--verde-oscuro);
+    text-align: center;
     transition: transform 0.3s;
 }
+
 .tarjeta-caracteristica:hover {
-    transform: translateY(-5px); 
+    transform: translateY(-5px);
+}
+
+.tarjeta-caracteristica > i {
+    font-size: 2.3rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 18px;
 }
 
 .tarjeta-caracteristica h3 {
@@ -162,13 +303,14 @@ nav a:hover {
 
 .tarjeta-caracteristica p {
     font-size: 0.95rem;
-    line-height: 1.5;
-    color: #666;
+    color: #666666;
 }
+
 .tarjeta-caracteristica.pet-friendly {
-    background-color: #fdfaf4; 
-    border-top: 4px solid var(--beige);
+    background-color: #fdfaf4;
+    border-top-color: var(--beige);
 }
+
 .mision-vision {
     display: flex;
     gap: 30px;
@@ -181,7 +323,7 @@ nav a:hover {
     color: var(--blanco);
     padding: 35px;
     border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(9, 51, 32, 0.2);
+    box-shadow: 0 8px 20px rgba(9, 51, 32, 0.2);
 }
 
 .caja-mv h3 {
@@ -192,24 +334,30 @@ nav a:hover {
 
 .caja-mv p {
     font-style: italic;
-    line-height: 1.6;
+    line-height: 1.7;
     font-size: 1rem;
 }
 
-/*vectores */
+/* ==========================================
+   6. SEPARADORES
+========================================== */
+
 .vector-separador {
     display: block;
-    margin: 0 auto 20px auto;
+    max-width: 100%;
+    margin: 0 auto 20px;
 }
-.vector-separador {
-    display: block;
-    margin: 0 auto 20px auto;
-}
+
 .vector-separador-izq {
     display: block;
-    margin: 0 0 20px 0;
+    max-width: 100%;
+    margin: 0 0 20px;
 }
-/*habitaciones*/
+
+/* ==========================================
+   7. SECCIÓN HABITACIONES
+========================================== */
+
 .seccion-habitaciones {
     background-color: var(--blanco);
     padding: 80px 5%;
@@ -229,38 +377,40 @@ nav a:hover {
 
 .subtitulo-habitaciones {
     text-align: center;
-    color: #666;
+    color: #666666;
     margin-bottom: 40px;
     font-size: 1.1rem;
 }
 
 .grid-cuartos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 290px), 1fr)
+    );
     gap: 30px;
 }
 
 .tarjeta-cuarto {
     background-color: var(--fondo-claro);
     border-radius: 12px;
-    overflow: hidden; 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
 }
 
 .tarjeta-cuarto:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-}
-
-.tarjeta-cuarto img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover; 
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 
 .info-cuarto {
     padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .info-cuarto h3 {
@@ -271,37 +421,44 @@ nav a:hover {
 
 .etiqueta-pet {
     display: inline-block;
+    align-self: flex-start;
     background-color: var(--beige);
     color: var(--verde-oscuro);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 0.85rem;
-    font-weight: bold;
+    font-weight: 700;
     margin-bottom: 15px;
 }
 
 .caracteristicas-cuarto {
-    list-style: none; 
+    list-style: none;
     margin-bottom: 20px;
+    flex: 1;
 }
 
 .caracteristicas-cuarto li {
     margin-bottom: 8px;
-    color: #555;
+    color: #555555;
     font-size: 0.95rem;
+}
+
+.caracteristicas-cuarto i {
+    width: 23px;
+    color: var(--verde-oscuro);
 }
 
 .precio {
     font-size: 1.8rem;
-    color: var(--verde-claro);
-    font-weight: bold;
+    color: var(--verde-precio);
+    font-weight: 700;
     margin-bottom: 20px;
 }
 
 .precio span {
     font-size: 1rem;
-    color: #888;
-    font-weight: normal;
+    color: #666666;
+    font-weight: 400;
 }
 
 .btn-reservar {
@@ -311,18 +468,68 @@ nav a:hover {
     color: var(--blanco);
     border: none;
     padding: 12px;
-    font-size: 1.1rem;
-    font-weight: bold;
+    font-size: 1.05rem;
+    font-weight: 700;
     border-radius: 8px;
-    cursor: pointer;
     transition: background-color 0.3s;
 }
 
 .btn-reservar:hover {
-    background-color: var(--verde-claro);
+    background-color: #215c32;
 }
 
-/*promociones*/
+/* ==========================================
+   8. CARRUSEL DE FOTOGRAFÍAS
+========================================== */
+
+.contenedor-carrusel {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background-color: #dddddd;
+}
+
+.contenedor-carrusel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.flecha-carrusel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(9, 51, 32, 0.8);
+    color: var(--blanco);
+    border: none;
+    font-size: 1.2rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.flecha-carrusel:hover {
+    background-color: var(--verde-oscuro);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.flecha-carrusel.izq {
+    left: 12px;
+}
+
+.flecha-carrusel.der {
+    right: 12px;
+}
+
+/* ==========================================
+   9. PROMOCIONES Y ALIMENTACIÓN
+========================================== */
+
 .seccion-promociones {
     background-color: var(--beige);
     padding: 80px 5%;
@@ -345,13 +552,16 @@ nav a:hover {
 }
 
 .cabecera-promos p {
-    color: #444;
+    color: #444444;
     font-size: 1.1rem;
 }
 
 .grid-promos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 290px), 1fr)
+    );
     gap: 30px;
     margin-bottom: 50px;
 }
@@ -360,22 +570,27 @@ nav a:hover {
     background-color: var(--blanco);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.tarjeta-promo:hover {
+    transform: translateY(-5px);
 }
 
 .tarjeta-promo img {
     width: 100%;
-    height: 200px;
+    height: 210px;
     object-fit: cover;
 }
 
 .info-promo {
-    padding: 20px;
+    padding: 25px;
     display: flex;
     flex-direction: column;
-    flex-grow: 1; 
+    flex: 1;
 }
 
 .info-promo h3 {
@@ -385,24 +600,85 @@ nav a:hover {
 }
 
 .info-promo p {
-    color: #555;
+    color: #555555;
     font-size: 0.95rem;
-    line-height: 1.5;
-    flex-grow: 1;
+    line-height: 1.6;
+    flex: 1;
 }
 
-.precio-promo {
+.info-promo .precio-promo {
     margin-top: 15px;
     font-size: 1.5rem;
-    color: var(--verde-claro);
-    font-weight: bold;
+    color: var(--verde-precio);
+    font-weight: 700;
+    flex: 0;
 }
 
 .precio-promo span {
     font-size: 0.9rem;
-    color: #888;
-    font-weight: normal;
+    color: #666666;
+    font-weight: 400;
 }
+
+/* ==========================================
+   10. TABLA DE HORARIOS
+========================================== */
+
+.seccion-info {
+    padding: 30px 0 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.seccion-info h2 {
+    color: var(--verde-oscuro);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tabla-precios {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background-color: var(--blanco);
+}
+
+.tabla-precios th,
+.tabla-precios td {
+    border: 1px solid #dddddd;
+    padding: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.tabla-precios th {
+    background-color: var(--verde-oscuro);
+    color: var(--blanco);
+}
+
+.tabla-precios tbody tr:nth-child(even) {
+    background-color: #f6f8f4;
+}
+
+.tabla-precios tbody tr:hover {
+    background-color: #edf4e8;
+}
+
+.tabla-precios td i {
+    color: var(--verde-oscuro);
+    margin-right: 8px;
+}
+
+/* ==========================================
+   11. BANNER DE FESTIVIDADES
+========================================== */
 
 .banner-festividades {
     background-color: var(--verde-oscuro);
@@ -413,13 +689,13 @@ nav a:hover {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
     box-shadow: 0 8px 20px rgba(9, 51, 32, 0.3);
 }
 
 .texto-festividades {
     flex: 1;
-    min-width: 250px;
+    min-width: min(100%, 250px);
 }
 
 .texto-festividades h3 {
@@ -430,41 +706,50 @@ nav a:hover {
 
 .texto-festividades p {
     font-size: 1.05rem;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .btn-contacto-banner {
     background-color: var(--blanco);
     color: var(--verde-oscuro);
-    padding: 15px 30px;
+    padding: 15px 25px;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
     border-radius: 8px;
     transition: background-color 0.3s, transform 0.2s;
+    text-align: center;
 }
 
 .btn-contacto-banner:hover {
     background-color: var(--verde-claro);
-    color: var(--blanco);
-    transform: scale(1.05);
+    color: var(--verde-oscuro);
+    transform: scale(1.03);
 }
-/*videos*/
+
+/* ==========================================
+   12. VIDEO
+========================================== */
+
 .contenedor-multimedia-centrado {
     display: flex;
     justify-content: center;
     width: 100%;
-    margin-top: 40px;
-    margin-bottom: 40px;
-}
-.video-recorrido {
-    width: 70%;
-    max-width: 900px;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-    display: block;
+    margin-top: 45px;
 }
 
-/*contacto*/
+.video-recorrido {
+    width: 80%;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    display: block;
+    background-color: #000000;
+}
+
+/* ==========================================
+   13. CONTACTO Y UBICACIÓN
+========================================== */
+
 .seccion-contacto {
     background-color: var(--fondo-claro);
     padding: 80px 5%;
@@ -473,12 +758,13 @@ nav a:hover {
 .contenedor-contacto {
     max-width: 1200px;
     margin: 0 auto;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 50px;
 }
 
 .bloque-info-contacto {
-    flex: 1;
+    min-width: 0;
 }
 
 .bloque-info-contacto h2 {
@@ -488,56 +774,58 @@ nav a:hover {
 }
 
 .descripcion-contacto {
-    color: #555;
-    font-size: 1.1rem;
-    line-height: 1.5;
+    color: #555555;
+    font-size: 1.05rem;
+    line-height: 1.6;
     margin-bottom: 25px;
 }
 
-.datos-lista i,
-.tabla-precios td i {
+.datos-lista p {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.datos-lista i {
     color: var(--verde-oscuro);
     margin-right: 8px;
     width: 20px;
     text-align: center;
 }
 
-
 .mapa-contenedor {
     margin-top: 25px;
     width: 100%;
-    height: 250px;
+    height: 280px;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.mapa-placeholder {
+.mapa-contenedor iframe {
+    display: block;
     width: 100%;
     height: 100%;
-    background-color: #e5e3df; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #777;
-    font-weight: bold;
-    border: 2px dashed var(--beige);
+    border: none;
 }
 
+/* ==========================================
+   14. FORMULARIO DE CONTACTO
+========================================== */
 
 .bloque-formulario {
-    flex: 1;
     background-color: var(--blanco);
     padding: 35px;
     border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
     border-bottom: 5px solid var(--verde-oscuro);
+    min-width: 0;
 }
 
 .bloque-formulario h3 {
     color: var(--verde-oscuro);
     font-size: 1.6rem;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .campo-contacto {
@@ -548,21 +836,29 @@ nav a:hover {
 
 .campo-contacto label {
     font-size: 0.9rem;
-    font-weight: bold;
+    font-weight: 700;
     color: var(--verde-oscuro);
     margin-bottom: 6px;
 }
 
-.campo-contacto input, .campo-contacto textarea {
+.campo-contacto input,
+.campo-contacto textarea {
+    width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid #cccccc;
     border-radius: 6px;
-    font-size: 1rem;
+    font-size: 0.95rem;
     outline: none;
     transition: border-color 0.3s;
 }
 
-.campo-contacto input:focus, .campo-contacto textarea:focus {
+.campo-contacto textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.campo-contacto input:focus,
+.campo-contacto textarea:focus {
     border-color: var(--verde-claro);
 }
 
@@ -572,214 +868,89 @@ nav a:hover {
     color: var(--blanco);
     border: none;
     padding: 14px;
-    font-size: 1.1rem;
-    font-weight: bold;
+    font-size: 1rem;
+    font-weight: 700;
     border-radius: 6px;
-    cursor: pointer;
     transition: background-color 0.3s, transform 0.2s;
 }
 
 .btn-enviar-contacto:hover {
-    background-color: var(--verde-claro);
+    background-color: #215c32;
     transform: translateY(-2px);
 }
 
+.btn-enviar-contacto i {
+    margin-right: 6px;
+}
+
+/* ==========================================
+   15. PIE DE PÁGINA
+========================================== */
 
 footer {
     background-color: var(--texto-oscuro);
     color: var(--blanco);
     text-align: center;
-    padding: 25px 20px;
+    padding: 35px 20px;
 }
 
 .contenido-footer p {
-    margin: 5px 0;
-    font-size: 0.95rem;
-    opacity: 0.8;
-}
-
-/* 5. MOTOR DE RESERVAS FLOTANTE */
-.motor-reserva {
-    background-color: rgba(255, 255, 255, 0.95);
-    padding: 20px 30px;
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    width: 90%;
-    max-width: 900px;
-}
-
-#reserva-form {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.input-group {
-    display: flex;
-    flex-direction: column;
-    flex: 1; 
-    min-width: 150px;
-}
-
-.input-group label {
+    margin: 6px 0;
     font-size: 0.9rem;
-    font-weight: bold;
-    color: var(--verde-oscuro);
-    margin-bottom: 5px;
+    opacity: 0.9;
 }
 
-.input-group input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 1rem;
-    outline: none;
-}
-
-#reserva-form button {
-    background-color: var(--verde-oscuro); 
-    color: var(--blanco);
-    border: none;
-    padding: 12px 25px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
-    flex: 1;
-    min-width: 200px;
-}
-
-#reserva-form button:hover {
-    background-color: var(--verde-claro);
-    transform: translateY(-2px);
-}
-
-/* 6. SECCIÓN DE INFO Y TABLA */
-.seccion-info {
-    padding: 40px 5%;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.seccion-info h2 {
-    color: var(--verde-oscuro); 
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.tabla-precios {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    background-color: var(--blanco);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.tabla-precios th, .tabla-precios td {
-    border: 1px solid #ddd;
-    padding: 15px;
-    text-align: center;
-}
-
-.tabla-precios th {
-    background-color: var(--verde-oscuro);
-    color: var(--blanco);
-}
-
-.img-cuarto {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 8px;
-    display: block;
-    margin: 0 auto 20px auto;
-}
-
-/* 7. PIE DE PÁGINA */
-footer {
-    background-color: var(--texto-oscuro);
-    color: var(--blanco);
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-}
-.contenedor-audio {
+.contenido-footer .aviso-demo {
+    color: var(--beige);
+    font-size: 0.8rem;
     margin-top: 15px;
+}
+
+.enlace-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.enlace-github:hover {
+    color: var(--verde-claro);
+}
+
+.contenedor-audio {
+    margin-top: 20px;
 }
 
 .titulo-audio {
     font-size: 0.8rem;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 .reproductor-audio {
-    height: 30px;
+    width: 280px;
+    max-width: 100%;
+    height: 35px;
     border-radius: 15px;
 }
 
-/* 8. RESPONSIVO  */
-@media (max-width: 900px) {
-    .grid-caracteristicas {
-        grid-template-columns: 1fr;
-    }
-    
-    .mision-vision {
-        flex-direction: column;
-    }
-
-    .galeria-nosotros {
-        flex-direction: column;
-        align-items: center;
-    }
-}
-
-@media (max-width: 768px) {
-    header {
-        position: fixed;
-        width: 100%;
-        padding: 15px 5%;
-        display: flex;
-        flex-direction: row; 
-        justify-content: space-between;
-    }
-
-    .menu-hamburger {
-        display: block; 
-    }
-
-    nav {
-        display: none; 
-        flex-direction: column;
-        width: 100%;
-        position: absolute;
-        top: 100%; 
-        left: 0;
-        background-color: var(--verde-oscuro);
-        padding: 20px;
-        gap: 20px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    nav.activo {
-        display: flex;
-    }
-}
-
-
+/* ==========================================
+   16. VENTANA MODAL
+========================================== */
 
 .modal-container {
-    display: none; 
+    display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
     z-index: 3000;
     align-items: center;
     justify-content: center;
+    padding: 20px;
 }
 
 .modal-container.mostrar {
@@ -788,134 +959,354 @@ footer {
 
 .contenido-modal {
     background-color: var(--blanco);
-    padding: 30px;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 450px;
+    padding: 35px 30px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
     text-align: center;
     position: relative;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     animation: desplegarModal 0.3s ease;
 }
 
 @keyframes desplegarModal {
-    from { transform: translateY(-50px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 .btn-cerrar-modal {
     position: absolute;
-    top: 15px;
-    right: 20px;
+    top: 8px;
+    right: 15px;
     background: none;
     border: none;
-    font-size: 1.8rem;
-    cursor: pointer;
-    color: #999;
+    font-size: 2rem;
+    color: #777777;
 }
 
-.contenido-modal h3 {
+.btn-cerrar-modal:hover {
+    color: var(--verde-oscuro);
+}
+
+.icono-modal {
+    font-size: 2.5rem;
     color: var(--verde-oscuro);
     margin-bottom: 15px;
 }
 
-.btn-modal-aceptar {
-    background-color: var(--verde-oscuro);
+.contenido-modal h3 {
+    color: var(--verde-oscuro);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+#mensaje-modal {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+    background-color: var(--fondo-claro);
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 18px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--texto-oscuro);
+}
+
+.modal-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-modal-aceptar,
+.btn-whatsapp {
+    width: 100%;
     color: var(--blanco);
     border: none;
-    padding: 10px 25px;
+    padding: 12px 20px;
     border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 20px;
-    transition: background 0.3s;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.btn-modal-aceptar {
+    background-color: var(--verde-oscuro);
 }
 
 .btn-modal-aceptar:hover {
-    background-color: var(--verde-claro);
+    background-color: #215c32;
 }
 
-.menu-hamburger {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--blanco);
-    font-size: 1.8rem;
-    cursor: pointer;
+.btn-whatsapp {
+    background-color: #187c42;
 }
 
-/* 9. App.java */
-.modal-oculto {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.7);
-    z-index: 2000;
-}
-.contenido-modal {
-    background: white;
-    margin: 15% auto;
-    padding: 30px;
-    width: 80%;
-    max-width: 400px;
-    text-align: center;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+.btn-whatsapp:hover {
+    background-color: #126735;
 }
 
-
-.contenedor-carrusel {
-    position: relative;
-    width: 100%;
-    height: 220px; 
-    overflow: hidden;
-    background-color: #000;
+.btn-whatsapp i {
+    margin-right: 8px;
 }
 
-.contenedor-carrusel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: opacity 0.4s ease-in-out;
+/* ==========================================
+   17. DISEÑO RESPONSIVE - TABLETS
+========================================== */
+
+@media (max-width: 1050px) {
+
+    header {
+        padding: 12px 5%;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+    }
+
+    #reserva-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #reserva-form button {
+        grid-column: 1 / -1;
+    }
+
+    .motor-reserva {
+        max-width: 750px;
+    }
+
+    .contenedor-contacto {
+        gap: 30px;
+    }
+
 }
 
-.flecha-carrusel {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(9, 51, 32, 0.75);
-    color: #fff;
-    border: none;
-    font-size: 1.2rem;
-    padding: 10px 14px;
-    cursor: pointer;
-    border-radius: 50%;
-    z-index: 10;
-    
+@media (max-width: 900px) {
 
-    opacity: 0; 
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s;
+    .grid-caracteristicas {
+        grid-template-columns: 1fr;
+    }
+
+    .mision-vision {
+        flex-direction: column;
+    }
+
+    .contenedor-contacto {
+        grid-template-columns: 1fr;
+    }
+
+    .video-recorrido {
+        width: 100%;
+    }
+
 }
 
+/* ==========================================
+   18. DISEÑO RESPONSIVE - CELULARES
+========================================== */
 
-.contenedor-carrusel:hover .flecha-carrusel {
-    opacity: 1;
-    visibility: visible;
+@media (max-width: 768px) {
+
+    header {
+        padding: 12px 5%;
+        min-height: 65px;
+    }
+
+    .img-logo {
+        height: 40px;
+        transform: scale(1.5);
+    }
+
+    .menu-hamburger {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--verde-oscuro);
+        padding: 15px 5% 25px;
+        gap: 5px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    nav.activo {
+        display: flex;
+    }
+
+    nav a {
+        padding: 12px 10px;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-banner {
+        min-height: 100svh;
+        padding: 110px 5% 45px;
+        gap: 30px;
+    }
+
+    .hero-contenido h1 {
+        font-size: 2.7rem;
+    }
+
+    .hero-contenido p {
+        font-size: 1rem;
+    }
+
+    .motor-reserva {
+        padding: 20px;
+    }
+
+    .seccion-nosotros,
+    .seccion-habitaciones,
+    .seccion-promociones,
+    .seccion-contacto {
+        padding: 55px 5%;
+    }
+
+    .bienvenida-texto h2,
+    .seccion-habitaciones h2,
+    .cabecera-promos h2,
+    .bloque-info-contacto h2 {
+        font-size: 1.9rem;
+    }
+
+    .subtitulo-habitaciones,
+    .cabecera-promos p {
+        font-size: 1rem;
+    }
+
+    .grid-cuartos,
+    .grid-promos {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contenedor-carrusel {
+        height: 250px;
+    }
+
+    .banner-festividades {
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .texto-festividades h3 {
+        font-size: 1.4rem;
+    }
+
+    .texto-festividades p {
+        font-size: 0.95rem;
+    }
+
+    .bloque-formulario {
+        padding: 25px;
+    }
+
+    .caja-mv {
+        padding: 25px;
+    }
+
+    .contenido-modal {
+        padding: 30px 20px;
+    }
+
 }
 
-.flecha-carrusel:hover {
-    background-color: var(--verde-oscuro, #093320);
-    transform: translateY(-50%) scale(1.1);
+@media (max-width: 480px) {
+
+    .hero-contenido h1 {
+        font-size: 2.2rem;
+    }
+
+    #reserva-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    #reserva-form button {
+        grid-column: auto;
+    }
+
+    .motor-reserva {
+        padding: 18px;
+    }
+
+    .input-group input,
+    .input-group select {
+        font-size: 16px;
+    }
+
+    .campo-contacto input,
+    .campo-contacto textarea {
+        font-size: 16px;
+    }
+
+    .contenedor-carrusel {
+        height: 220px;
+    }
+
+    .info-cuarto {
+        padding: 20px;
+    }
+
+    .bloque-formulario {
+        padding: 20px;
+    }
+
+    .mapa-contenedor {
+        height: 230px;
+    }
+
+    .contenido-modal h3 {
+        font-size: 1.2rem;
+    }
+
+    #mensaje-modal {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+
 }
 
-.flecha-carrusel.izq {
-    left: 15px;
-}
+/* ==========================================
+   19. ACCESIBILIDAD Y MOVIMIENTO
+========================================== */
 
-.flecha-carrusel.der {
-    right: 15px;
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
