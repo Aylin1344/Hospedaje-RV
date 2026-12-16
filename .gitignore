@@ -1,0 +1,17 @@
+
+# Entornos de desarrollo
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Configuraciones privadas
+.env
+.env.*
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
